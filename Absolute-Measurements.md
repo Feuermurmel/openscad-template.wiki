@@ -13,7 +13,7 @@ _SVG_ stands for _scalable vector graphics_. The authors of the first SVG standa
 - __yd__: 1 in * 36.
 - __px__: One pixel.
 
-In this list, only _px_ has no defined size in [SVG 1.1](http://www.w3.org/TR/SVG/coords.html). SVG 1.1 does did hint at a size of 1 in / 90. SVG 2 later defined it to be 1 in / 96. But the harm had already been done. Inscape took the value of 1 in / 90 and produces and reads documents using that interpretation. The latest snapshots of version 0.92 changed this to 1 in / 96, making documents incompatible between older and newer versions.
+In this list, only _px_ has no defined size in [SVG 1.1](http://www.w3.org/TR/SVG/coords.html). SVG 1.1 does hint at a size of 1 in / 90. Later, [SVG 2](http://www.w3.org/TR/2015/WD-SVG2-20150915/coords.html#Units) defined it to be 1 in / 96. But the harm had already been done. Inscape took the value of 1 in / 90 and produces and reads documents using that interpretation. The latest snapshots of version 0.92 changed this to 1 in / 96, making documents incompatible between older and newer versions.
 
 SVG also allows sizes to be declared without specifying a unit, which is what e.g. Inkscape does when writing files. Guess which of the above unit is used when no unit is specified.
 
