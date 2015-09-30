@@ -49,3 +49,17 @@ The following error messages are produced:
 - __SVG document has no height attribute.__: Add a `height` attribute to the root `svg` element, specifying the height of the document in an absolute unit like mm or pt. An appropriate `width` attribute should also be added.
 - __Height of SVG document is not an absolute measure.__: Add an absolute unit to the `height` attribute of the root `svg` element (i.e. anything other than `px`).
 - __SVG document has no viewBox attribute.__: Add a `viewBox` attribute to the document, specifying the size of the document as a number of pixels.
+
+The `viewBox` attribute is a sequence of four numbers, without units. To construct the attribute, set the first two values to `0` and compute the two following numbers from the `width` and `height` attributes of your document by converting the absolute measures of those attributes to pixels. For this, you should probably use a value of 90 or 96 pixels per inch. The following table gives the conversion factors for all SVG units. E.g. a height of 10 cm would be translated to 10 * 35.4331 = 354.331 pixels:
+
+Unit|90 px / in|96 px/in
+--- | --- | ---
+1 m|3543.31|3779.53
+1 cm|35.4331|37.7953
+1 mm|3.54331|3.77953
+1 km|3543310.|3779530.
+1 in|90.|96.
+1 pc|15.|16.
+1 pt|1.25|1.33333
+1 ft|1080.|1152.
+1 yd|3240.|3456.
