@@ -1,3 +1,5 @@
+### The Problem
+
 _SVG_ stands for _scalable vector graphics_. The authors of the first SVG standard took the _scalable_ part very seriously and specified the format in a way that makes it impossible to determine an absolute scale for shapes declared in an SCG document. Coordinates in an SVG document can be specified using a number of unit suffixes:
 
 - __m__: One meter, as defined by the SI.
@@ -17,6 +19,9 @@ SVG also allows sizes to be declared without specifying a unit, which is what e.
 
 To make matters more complicated, the SVG standard adds a way specify an absolute size of the image represented by a document. This defines sort of a scaling factor between the measurements used in the document and the actual sizes those objects will have (I.e. one mm will not be equal to one mm anymore). To make matters even more complicated, this scaling factor is defined using _four_ attributes on the root `svg` element, `height`, `width`, `viewBox` and `preserveAspectRatio`. And to make this ordeal ultimately pointless again, this "absolute size" can again be specified using the `px` unit, making it not absolute again. Inkscape does not even implement `preserveAspectRatio` and thus neither does the converter of this project.
 
+
+### Our Approach
+
 Because the differences introduced by the different interpretations of the `px` unit are very frustrating (a scale difference of 15/16 is usually not noticed until the finished part is printed and then does not fit where it should), the converter using in this project employs some checks for documents which lack the necessary information to be converted consistently. Depending on the problem, different error messages are printed. Those error messages look like this:
 
 ```
@@ -26,6 +31,21 @@ Makefile:92: recipe for target 'src/test-1.dxf' failed
 make: *** [src/test-1.dxf] Error 1
 ```
 
-Because Inkscape writes all coordinates using the `px` units, the converter tries to determine the absolute size of a pixel using the `height` and `viewBox` attributes.
+Because Inkscape writes all coordinates using the `px` units, the converter tries to determine the absolute size of a pixel using the `height` and `viewBox` attributes. Simply speaking, the `height` specifies an absolute value for the height of the whole document while the `viewBox` defines the same length as a number of pixels.
 
-Error: While processing src/test-1.svg: SVG document has no viewBox attribute. See https://github.com/Feuermurmel/openscad-template/wiki/Absolute-Measurements
+For example, in the following SVG document, the viewBox defines 100 pixels in the document to be equal to 100 mm in the real world. The `width ` attribute is also specified, but it is ignored by the converter:
+
+```
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   width="200mm"
+   height="100mm"
+   viewBox="0 0 200 100"
+   ...
+```
+
+The following error messages are produced:
+
+- __SVG document has no height attribute.__: Add a `height` attribute to the root `svg` element, specifying the height of the document in an absolute unit like mm or pt. An appropriate `width` attribute should also be added.
+- __Height of SVG document is not an absolute measure.__: Add an absolute unit to the `height` attribute of the root `svg` element (i.e. anything other than `px`).
+- __SVG document has no viewBox attribute.__: Add a `viewBox` attribute to the document, specifying the size of the document as a number of pixels.
