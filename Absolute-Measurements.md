@@ -50,7 +50,7 @@ The following error messages are produced:
 - __Height of SVG document is not an absolute measure.__: Add an absolute unit to the `height` attribute of the root `svg` element (i.e. anything other than `px`).
 - __SVG document has no viewBox attribute.__: Add a `viewBox` attribute to the document, specifying the size of the document as a number of pixels.
 
-The `viewBox` attribute is a sequence of four numbers, without units. To construct the attribute, set the first two values to `0` and compute the two following numbers from the `width` and `height` attributes of your document by converting the absolute measures of those attributes to pixels. For this, you should probably use a value of 90 or 96 pixels per inch. The following table gives the conversion factors for all SVG units. E.g. a height of 10 cm would be translated to 10 * 35.4331 = 354.331 pixels:
+The `viewBox` attribute is a sequence of four numbers, without units. To construct the attribute, set the first two values to `0` and compute the two following numbers from the `width` and `height` attributes of your document by converting the absolute measures of those attributes to pixels. For this, you should probably use a value of 90 or 96 pixels per inch. The following table gives the conversion factors for all SVG units. E.g. a height of 10 cm would be translated to 10 * 37.7953 = 377.953 pixels:
 
 Unit|90 px / in|96 px/in
 --- | --- | ---
