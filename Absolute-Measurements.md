@@ -1,0 +1,31 @@
+_SVG_ stands for _scalable vector graphics_. The authors of the first SVG standard took the _scalable_ part very seriously and specified the format in a way that makes it impossible to determine an absolute scale for shapes declared in an SCG document. Coordinates in an SVG document can be specified using a number of unit suffixes:
+
+- __m__: One meter, as defined by the SI.
+- __cm__: 1 m / 100.
+- __mm__: 1 m / 1000.
+- __km__: 1 m * 1000.
+- __in__: One inch, defined as 25.4 mm.
+- __pc__: 1 in / 6.
+- __pt__: 1 in / 72.
+- __ft__: 1 in * 12.
+- __yd__: 1 in * 36.
+- __px__: One pixel.
+
+In this list, only _px_ has no defined size in [SVG 1.1](http://www.w3.org/TR/SVG/coords.html). SVG 1.1 does did hint at a size of 1 in / 90. SVG 2 later defined it to be 1 in / 96. But the harm had already been done. Inscape took the value of 1 in / 90 and produces and reads documents using that interpretation. The latest snapshots of version 0.92 changed this to 1 in / 96, making documents incompatible between older and newer versions.
+
+SVG also allows sizes to be declared without specifying a unit, which is what e.g. Inkscape does when writing files. Guess which of the above unit is used when no unit is specified.
+
+To make matters more complicated, the SVG standard adds a way specify an absolute size of the image represented by a document. This defines sort of a scaling factor between the measurements used in the document and the actual sizes those objects will have (I.e. one mm will not be equal to one mm anymore). To make matters even more complicated, this scaling factor is defined using _four_ attributes on the root `svg` element, `height`, `width`, `viewBox` and `preserveAspectRatio`. And to make this ordeal ultimately pointless again, this "absolute size" can again be specified using the `px` unit, making it not absolute again. Inkscape does not even implement `preserveAspectRatio` and thus neither does the converter of this project.
+
+Because the differences introduced by the different interpretations of the `px` unit are very frustrating (a scale difference of 15/16 is usually not noticed until the finished part is printed and then does not fit where it should), the converter using in this project employs some checks for documents which lack the necessary information to be converted consistently. Depending on the problem, different error messages are printed. Those error messages look like this:
+
+```
+[inkscape] src/test-1.dxf
+Error: While processing src/test-1.svg: SVG document has no viewBox attribute. See https://github.com/Feuermurmel/openscad-template/wiki/Absolute-Measurements
+Makefile:92: recipe for target 'src/test-1.dxf' failed
+make: *** [src/test-1.dxf] Error 1
+```
+
+Because Inkscape writes all coordinates using the `px` units, the converter tries to determine the absolute size of a pixel using the `height` and `viewBox` attributes.
+
+Error: While processing src/test-1.svg: SVG document has no viewBox attribute. See https://github.com/Feuermurmel/openscad-template/wiki/Absolute-Measurements
