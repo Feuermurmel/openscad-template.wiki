@@ -1,6 +1,6 @@
 ### The Problem
 
-_SVG_ stands for _scalable vector graphics_. The authors of the first SVG standard took the _scalable_ part very seriously and specified the format in a way that makes it impossible to determine an absolute scale for shapes declared in an SCG document. Coordinates in an SVG document can be specified using a number of unit suffixes:
+_SVG_ stands for _scalable vector graphics_. The authors of the first SVG standard took the _scalable_ part very seriously and specified the format in a way that makes it impossible to determine an absolute scale for shapes declared in an SVG document. Coordinates in an SVG document can be specified using a number of unit suffixes:
 
 - __m__: One meter, as defined by the SI.
 - __cm__: 1 m / 100.
