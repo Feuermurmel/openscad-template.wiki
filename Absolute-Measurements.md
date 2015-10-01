@@ -17,7 +17,7 @@ In this list, only _px_ has no defined size in [SVG 1.1](http://www.w3.org/TR/SV
 
 SVG also allows sizes to be declared without specifying a unit, which is what e.g. Inkscape does when writing files. Guess which of the above units is used when no unit is specified.
 
-To make matters more complicated, the SVG standard adds a way specify an absolute size of the image represented by a document. This defines sort of a scaling factor between the measurements used in the document and the actual sizes those objects will have (I.e. one mm will not be equal to one mm anymore). To make matters even more complicated, this scaling factor is defined using _four_ attributes on the root `svg` element, `height`, `width`, `viewBox` and `preserveAspectRatio`. And to make this ordeal ultimately pointless again, this "absolute size" can again be specified using the `px` unit, making it not absolute again. Inkscape does not even implement `preserveAspectRatio` and thus neither does the converter of this project.
+To make matters more complicated, the SVG standard adds a way to specify the absolute size of the image represented by a document. This defines sort of a scaling factor between the measurements used in the document and the actual sizes those objects will have (I.e. one mm will not be equal to one mm anymore). To make matters even more complicated, this scaling factor is defined using _four_ attributes on the root `svg` element, `height`, `width`, `viewBox` and `preserveAspectRatio`. And to make this ordeal ultimately pointless again, this "absolute size" can again be specified using the `px` unit, making it not absolute again. Inkscape does not even implement `preserveAspectRatio` and thus neither does the converter of this project.
 
 
 ### Our Approach
