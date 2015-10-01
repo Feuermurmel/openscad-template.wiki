@@ -15,7 +15,7 @@ _SVG_ stands for _scalable vector graphics_. The authors of the first SVG standa
 
 In this list, only _px_ has no defined size in [SVG 1.1](http://www.w3.org/TR/SVG/coords.html). SVG 1.1 does hint at a size of 1 in / 90. Later, [SVG 2](http://www.w3.org/TR/2015/WD-SVG2-20150915/coords.html#Units) defined it to be 1 in / 96. But the harm had already been done. Inscape took the value of 1 in / 90 and produces and reads documents using that interpretation. The latest snapshots of version 0.92 changed this to 1 in / 96, making documents incompatible between older and newer versions.
 
-SVG also allows sizes to be declared without specifying a unit, which is what e.g. Inkscape does when writing files. Guess which of the above unit is used when no unit is specified.
+SVG also allows sizes to be declared without specifying a unit, which is what e.g. Inkscape does when writing files. Guess which of the above units is used when no unit is specified.
 
 To make matters more complicated, the SVG standard adds a way specify an absolute size of the image represented by a document. This defines sort of a scaling factor between the measurements used in the document and the actual sizes those objects will have (I.e. one mm will not be equal to one mm anymore). To make matters even more complicated, this scaling factor is defined using _four_ attributes on the root `svg` element, `height`, `width`, `viewBox` and `preserveAspectRatio`. And to make this ordeal ultimately pointless again, this "absolute size" can again be specified using the `px` unit, making it not absolute again. Inkscape does not even implement `preserveAspectRatio` and thus neither does the converter of this project.
 
@@ -63,3 +63,10 @@ Unit|90 px / in|96 px/in
 1 pt|1.25|1.33333
 1 ft|1080|1152
 1 yd|3240|3456
+
+
+### Shout-outs
+
+Most may have noticed that this article is written in a very sarcastic and maybe a bit angry tone, which reflects the feelings I have, working on these subjects. I'd like to state here very clearly that I do _not_ want to belittle the work that people have done for the specifications and software projects I mentioned. Both SVG and Inkscape are enormous projects, and especially in Inkscape, and even somewhat and SVG, units are small part of the whole ordeal, insignificant to most people (most people are satisfied when they draw a circle in Inkscape, save it and open it in their browser and its still a circle, both projects together do solve that problem). And all the different requirements arising from different use-cases certainly complicate these matters.
+
+But units … I can live with people wanting to use inches. Even here in Europe, as one example, most of the piping dimensions are specified in inches ("Zoll" as we call it in German). It works because we know that an inch is exactly 2.54 millimeters (OTOH e.g miles, barrels, ounces and pounds are probably a different story because their ambiguous, but was not yet exposed to those units in a context where it would have mattered to me).
